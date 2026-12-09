@@ -83,6 +83,15 @@ input{border:1px solid var(--line);background:var(--bg);border-radius:10px;paddi
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .ini{width:24px;height:24px;border-radius:7px;background:var(--c);color:#17181c;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;flex:none}
 
+/* instagram */
+.lk.ig{border-left-color:#c13584}
+.lk.ig .note{flex-basis:100%}
+.pb{background:var(--bg);border-radius:12px;padding:12px}
+.pb p{margin:0 0 8px;font-size:13px}
+.ag{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.ag label{display:grid;gap:2px;font-size:12px;font-weight:700;color:var(--mute)}
+.ag input{padding:8px 10px;background:#fff;width:auto}
+
 /* calendário */
 .calw{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .mh{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
@@ -184,7 +193,10 @@ const quando=q=>{if(!q)return'';const d=new Date(q.replace(' ','T')+'Z');return 
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let TOK='';try{TOK=localStorage.getItem('painel_tok')||''}catch(e){}
 let C=[],mes='',cur=null,vid=null,cel=false,carregado=false,sub=0;
-const item=()=>{const id=location.hash.slice(1);return CLIENTES.find(i=>i.id===id)||CLIENTES[0]};
+const item=()=>{const id=location.hash.slice(1).split('?')[0];return CLIENTES.find(i=>i.id===id)||CLIENTES[0]};
+const PS={agendado:['Agendado','#2f6fde'],processando:['Postando…','#2f6fde'],postado:['Postado','#16a05a'],erro:['Erro ao postar','#e0352b'],sem_aprovacao:['Não postado','#e0352b']};
+const posOf=(c,v)=>(c.postagens||{})[v.id+'@'+v.versao];
+const hora=q=>new Date(q).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 
 const stOf=(c,v)=>(c.status[v.id+'@'+v.versao]||{}).status||'aguardando';
 const comOf=(c,v)=>c.comentarios.filter(x=>x.video===v.id&&Number(x.versao)===v.versao);
@@ -200,6 +212,7 @@ function linkCli(u){return `<div class="lk"><span class="lk-t">Link para o clien
   <button class="bt g cl" data-cp="${esc(u)}">Copiar link</button><a class="bt y cl" href="${esc(u)}" target="_blank" rel="noopener">Ver como o cliente</a></div>`}
 function mostrar(){const i=item();nav();$('#app').classList.remove('nav');
   document.title=i.nome+' · Edemaquila';$('#tt').textContent=i.nome;$('#note').textContent='';
+  const ig=new URLSearchParams(location.hash.split('?')[1]||'').get('ig');if(ig){history.replaceState(null,'','#'+i.id);$('#note').textContent=ig==='conectado'?'Instagram conectado!':'Instagram: '+ig;}
   if(i.tipo==='sites'){const st=i.sites[Math.min(sub,i.sites.length-1)];
     $('#sub').textContent=st.url.replace(/^https?:\/\//,'');
     $('#acts').innerHTML=`<div class="seg">${i.sites.map((x,k)=>`<button class="cl ${x===st?'on':''}" data-sub="${k}">${esc(x.nome)}</button>`).join('')}</div>
@@ -239,15 +252,21 @@ function cal(){
   const T=todos(),hj=hoje();
   $('#sub').textContent='Calendário de Reels · '+T.length+' vídeos';
   const[y,m]=mes.split('-').map(Number);const first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate();
-  let h=linkCli(item().link)+`<div class="calw"><div class="mh"><button class="arr cl" data-m="-1" aria-label="Mês anterior">‹</button><h2>${MESN[m-1]} ${y}</h2><button class="arr cl" data-m="1" aria-label="Próximo mês">›</button></div>
+  const cc=doCli()[0]&&doCli()[0].c;
+  const igb=cc?`<div class="lk ig"><span class="lk-t">Instagram</span>${cc.instagram?`<span class="lk-u">@${esc(cc.instagram.usuario)} conectado</span><span class="note">Os vídeos agendados e aprovados são postados sozinhos.</span>`:`<span class="lk-u" style="color:var(--mute)">Não conectado</span><button class="bt y cl" id="igc">Conectar Instagram</button>`}</div>`:'';
+  let h=linkCli(item().link)+igb+`<div class="calw"><div class="mh"><button class="arr cl" data-m="-1" aria-label="Mês anterior">‹</button><h2>${MESN[m-1]} ${y}</h2><button class="arr cl" data-m="1" aria-label="Próximo mês">›</button></div>
     <div class="dow"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div><div class="cal">`;
   for(let i=0;i<first;i++)h+='<div class="d x"></div>';
   for(let d=1;d<=days;d++){const k=`${mes}-${String(d).padStart(2,'0')}`;
     h+=`<div class="d ${k===hj?'hj':''}"><span class="n">${d}</span>${T.filter(x=>x.v.data===k).map(({c,ci,v,vi})=>{const s=stOf(c,v);
       const ab=comOf(c,v).filter(m=>!m.resolvido).length;
-      return `<button class="chip cl" style="--c:${c.cor};--s:${ST[s][1]}" data-o="${ci}:${vi}" title="${esc(v.titulo)}">${esc(v.titulo)}<i>${ST[s][0]}${ab?' · '+ab+(ab>1?' comentários':' comentário'):''}</i></button>`}).join('')}</div>`;}
+      const po=posOf(c,v);
+      return `<button class="chip cl" style="--c:${c.cor};--s:${ST[s][1]}" data-o="${ci}:${vi}" title="${esc(v.titulo)}">${esc(v.titulo)}<i>${ST[s][0]}${ab?' · '+ab+(ab>1?' comentários':' comentário'):''}</i>${po?`<i style="--s:${PS[po.estado][1]}">${PS[po.estado][0]}${po.estado==='agendado'?' '+new Date(po.quando).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}</i>`:''}</button>`}).join('')}</div>`;}
   $('#view').innerHTML=h+'</div></div>';
+  const b=$('#igc');if(b)b.onclick=conectarIg;
 }
+async function conectarIg(){if(DEMO){$('#note').textContent='Na prévia não conecta de verdade.';return;}
+  try{const d=await api('/api/admin/instagram/conectar?c='+encodeURIComponent(item().cli));location.href=d.url;}catch(e){$('#note').textContent='Não deu para conectar: '+e.message;}}
 
 function abrir(ci,vi,manter){const c=C[ci],v=c&&c.videos[vi];if(!v)return;cur={ci,vi};const s=stOf(c,v);const cm=comOf(c,v).slice().sort((a,b)=>a.t-b.t);
   const t0=manter&&vid?vid.currentTime:0;
@@ -256,9 +275,32 @@ function abrir(ci,vi,manter){const c=C[ci],v=c&&c.videos[vi];if(!v)return;cur={c
    <div class="meta" style="--c:${c.cor}"><span class="dot"></span>${esc(c.nome)} · postagem ${esc(nice(v.data))}${v.versao>1?' · versão '+v.versao:''} <span class="pill" style="--c:${ST[s][1]}">${ST[s][0]}</span></div>
    <div class="row">${v.arquivo?`<a class="bt y cl" href="${esc(url(c,v.arquivo))}" download="${esc(v.id)}.mp4">Baixar vídeo</a>`:''}<button class="bt g cl" id="cpl">Copiar legenda</button></div>
    <div class="lgd">${esc(v.legenda||'Sem legenda.')}</div>
+   ${postBox(c,v,s)}
    <h4>Comentários do cliente</h4><ul class="cm">${cm.map(m=>linha(ci,vi,m)).join('')||'<li><span class="tx" style="color:var(--mute)">Nenhum comentário.</span></li>'}</ul></div>`;
   vid=$('#vv');if(vid&&t0)vid.currentTime=t0;$('#pane').classList.add('open');
-  $('#fx').onclick=fechar;$('#cpl').onclick=e=>copiar(v.legenda||'',e.target,'Legenda copiada!');}
+  $('#fx').onclick=fechar;$('#cpl').onclick=e=>copiar(v.legenda||'',e.target,'Legenda copiada!');
+  const ag=$('#ag');if(ag)ag.onclick=()=>agendar(c,v);const cn=$('#cn');if(cn)cn.onclick=()=>cancelar(+cn.dataset.id);}
+function postBox(c,v,s){const po=posOf(c,v);
+  let h='<h4>Postagem no Instagram</h4><div class="pb">';
+  if(!c.instagram&&!DEMO)h+='<p class="note">Conecte o Instagram do cliente (no topo da página) para agendar.</p>';
+  if(po&&(po.estado==='postado'))return h+`<p><span class="pill" style="--c:${PS.postado[1]}">Postado</span> ${esc(hora(po.quando))}</p>${po.link?`<a class="bt g cl" href="${esc(po.link)}" target="_blank" rel="noopener">Ver no Instagram</a>`:''}</div>`;
+  if(po&&po.estado==='processando')return h+`<p><span class="pill" style="--c:${PS.processando[1]}">Postando…</span> o Instagram está processando o vídeo.</p></div>`;
+  if(po&&po.estado==='agendado')return h+`<p><span class="pill" style="--c:${PS.agendado[1]}">Agendado</span> para ${esc(hora(po.quando))}</p>
+    ${s!=='aprovado'?'<p class="note">Atenção: o cliente ainda não aprovou. Se não aprovar até a hora, o vídeo não é postado.</p>':''}
+    <button class="bt g cl" id="cn" data-id="${po.id}">Cancelar agendamento</button></div>`;
+  if(po&&(po.estado==='erro'||po.estado==='sem_aprovacao'))h+=`<p><span class="pill" style="--c:${PS[po.estado][1]}">${PS[po.estado][0]}</span> ${esc(po.erro||'')}</p>`;
+  h+=`<div class="ag"><label>Dia<input type="date" id="agd" value="${esc(v.data)}"></label><label>Hora<input type="time" id="agh" required></label>
+    <button class="bt y cl" id="ag">Agendar postagem</button></div>
+    ${s!=='aprovado'?'<p class="note">Só é postado se o cliente aprovar até a hora marcada.</p>':''}</div>`;
+  return h;}
+async function agendar(c,v){const d=$('#agd').value,t=$('#agh').value;if(!d||!t){$('#agh').focus();$('#agh').reportValidity&&$('#agh').reportValidity();return;}
+  const quando=new Date(d+'T'+t);if(isNaN(quando)){return}
+  if(quando<new Date()&&!confirm('Esse horário já passou. Postar assim que possível?'))return;
+  const corpoAg={cliente:c.id,video:v.id,versao:v.versao,quando:quando.toISOString(),legenda:v.legenda||'',video_url:new URL(url(c,v.arquivo),location.href).href};
+  if(DEMO){c.postagens=c.postagens||{};c.postagens[v.id+'@'+v.versao]={id:Date.now(),estado:'agendado',quando:corpoAg.quando};cal();abrir(cur.ci,cur.vi,true);return;}
+  try{await api('/api/admin/agendar',{method:'POST',body:JSON.stringify(corpoAg)});await carregar();}catch(e){$('#note').textContent='Não agendou: '+e.message;}}
+async function cancelar(id){if(DEMO){for(const c of C)for(const k in (c.postagens||{}))if(c.postagens[k].id===id)delete c.postagens[k];cal();abrir(cur.ci,cur.vi,true);return;}
+  try{await api('/api/admin/cancelar',{method:'POST',body:JSON.stringify({id})});await carregar();}catch(e){$('#note').textContent='Não cancelou: '+e.message;}}
 function fechar(){$('#pane').classList.remove('open');vid&&vid.pause();cur=null;vid=null;}
 
 async function resolver(ci,id){const c=C[ci],m=c.comentarios.find(x=>x.id===id);if(!m)return;const novo=!m.resolvido;m.resolvido=novo;
