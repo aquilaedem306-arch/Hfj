@@ -10,7 +10,7 @@
 
 import PAINEL from './painel.html';
 
-const ORIGEM_OK = /^https:\/\/([a-z0-9-]+\.)*edemaquila\.com\.br$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+const ORIGEM_OK = /^https?:\/\/([a-z0-9-]+\.)*edemaquila\.com\.br$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const STATUS_OK = ['aprovado', 'ajuste', 'aguardando'];
 const DIAS_LOGIN = 30;
 
