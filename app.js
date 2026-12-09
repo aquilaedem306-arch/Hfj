@@ -2,6 +2,7 @@
 const ST={aguardando:['Aguardando','var(--wait)'],aprovado:['Aprovado','var(--ok)'],ajuste:['Ajuste pedido','var(--aj)']};
 const MESN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const API=window.API_URL||'';
+const END=()=>API.replace(/\/+$/,'')+'/api/c/'+encodeURIComponent(CLI);
 let CLI='hfj', V=[], COM=[], STA={}, mes='', cur=null, vid=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,13 +20,13 @@ async function carregar(){
   await sync(); render();
 }
 async function sync(){
-  if(!API){note('Os comentários ainda não estão ligados à planilha.');return;}
-  try{const r=await fetch(API+'?c='+encodeURIComponent(CLI)); const d=await r.json(); if(d.ok){COM=d.comentarios;STA=d.status;note('');}}
+  if(!API){note('Os comentários ainda não estão ligados.');return;}
+  try{const r=await fetch(END(),{cache:'no-store'}); const d=await r.json(); if(d.ok){COM=d.comentarios;STA=d.status;note('');}}
   catch(e){note('Não consegui carregar os comentários agora. Tente de novo em instantes.');}
 }
 async function enviar(o){
-  if(!API){note('Os comentários ainda não estão ligados à planilha.');return false;}
-  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({cliente:CLI},o))});const d=await r.json();
+  if(!API){note('Os comentários ainda não estão ligados.');return false;}
+  try{const r=await fetch(END(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({cliente:CLI},o))});const d=await r.json();
     if(!d.ok){note('Não foi possível salvar: '+(d.erro||'erro'));return false;} return true;}
   catch(e){note('Sem conexão: não foi salvo. Tente de novo.');return false;}
 }
@@ -60,7 +61,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('.rl');if(r)open(
 $('#close').onclick=()=>{$('#pane').classList.remove('open');vid&&vid.pause();cur=null;cal();};
 $('#send').onclick=async()=>{const x=$('#tx').value.trim();if(!x)return $('#tx').focus();const v=cur,t=vid?vid.currentTime:0;
  const c={video:v.id,versao:v.versao,t,nome:nome(),texto:x};$('#send').disabled=true;
- if(await enviar(Object.assign({tipo:'comentario'},c))){COM.push(c);$('#tx').value='';comments();marks();if(stOf(v)==='aguardando')await setSt('ajuste');}
+ if(await enviar(Object.assign({tipo:'comentario'},c))){await sync();$('#tx').value='';comments();marks();if(stOf(v)==='aguardando')await setSt('ajuste');}
  $('#send').disabled=false;};
 $('#ap').onclick=()=>setSt('aprovado');$('#aj').onclick=()=>{setSt('ajuste');$('#tx').focus();};
 $('#nx').onclick=()=>{const i=V.indexOf(cur);const nx=V.slice(i+1).find(v=>stOf(v)!=='aprovado')||V.find(v=>stOf(v)!=='aprovado');if(nx){mes=nx.data.slice(0,7);open(V.indexOf(nx));}};

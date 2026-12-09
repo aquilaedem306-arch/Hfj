@@ -1,2 +1,2 @@
-// Endereço do App da Web do Google Apps Script (planilha de comentários).
-window.API_URL = '';
+// Endereço da API de aprovações (Cloudflare, conta pessoal).
+window.API_URL = 'https://edemaquila-api.edemaquila.workers.dev';
