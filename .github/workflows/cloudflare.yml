@@ -81,6 +81,14 @@ jobs:
             echo "Segredo PAINEL_SENHA ainda não existe no GitHub (o painel fica trancado)."
           fi
 
+      - name: Guardar as chaves do aplicativo da Meta
+        env:
+          IG_APP_ID: ${{ secrets.IG_APP_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+        run: |
+          if [ -n "$IG_APP_ID" ]; then printf '%s' "$IG_APP_ID" | npx wrangler secret put IG_APP_ID; else echo "IG_APP_ID ainda não existe no GitHub."; fi
+          if [ -n "$IG_APP_SECRET" ]; then printf '%s' "$IG_APP_SECRET" | npx wrangler secret put IG_APP_SECRET; else echo "IG_APP_SECRET ainda não existe no GitHub."; fi
+
       - name: Conferir
         run: |
           URL="https://edemaquila-api.$SUB.workers.dev"
