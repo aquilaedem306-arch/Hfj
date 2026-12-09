@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HFJ · Aprovação de Reels</title>
+<meta name="robots" content="noindex"><link rel="icon" href="logo.png"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: prática e direta, para um cliente aprovar no celular
+   IDEA: mesa de revisão = calendário de postagens + celular com o vídeo
+   PICTURE: o próprio calendário com as capas dos Reels, e o player em formato de celular
+   COLOUR and TYPE: azul-marinho e amarelo da HFJ; Montserrat
+   LAYOUT: topo com progresso, calendário em grade; vídeo abre ao lado (desktop) ou por cima (celular) */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0a1226);--card:light-dark(#fff,#111c36);--ink:light-dark(#0c1a36,#eef2fb);--mute:light-dark(#5b6b88,#9fb0d0);--line:light-dark(#dde3ee,#22304f);--y:#f5b800;--n:#0c1a36;--ok:#16a05a;--aj:#e0352b;--wait:#8a97b0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--n);color:#fff;padding:22px max(5vw,16px) 26px}
+.tin{max-width:1240px;margin:0 auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.tin img{width:54px;height:54px}
+.tin h1{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.1;font-weight:800}
+.tin p{margin:2px 0 0;color:#c9d6ee;font-size:14px}
+.prog{margin-left:auto;min-width:240px;flex:1;max-width:380px}
+.bar{height:12px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.leg{display:flex;gap:14px;font-size:13px;margin-top:8px;color:#dfe6f5;flex-wrap:wrap}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.note{max-width:1240px;margin:10px auto 0;font-size:13px;color:#ffe08a}
+</style>
+<header class="top"><div class="tin"><img src="logo.png" alt="HFJ"><div><h1>Aprovação de Reels</h1><p>HFJ Soluções Elétricas · dezembro e janeiro</p></div>
+<div class="prog"><div class="bar" id="bar"></div><div class="leg" id="leg"></div></div></div>
+<div class="note" id="note"></div></header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:30px;padding:10px 20px;font-weight:700;min-height:44px}
+.tabs button.on{background:var(--y);border-color:var(--y);color:var(--n)}
+.dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px;font-size:12px;font-weight:700;color:var(--mute);text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:6px}
+.d{min-height:84px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:6px;font-size:12px;color:var(--mute);position:relative}
+.d.x{background:transparent;border-color:transparent}
+.d .n{font-weight:700}
+.rl{display:block;width:100%;margin-top:4px;border:0;padding:0;background:none;border-radius:8px;overflow:hidden;position:relative;aspect-ratio:9/16;transition:transform .15s,box-shadow .15s}
+.rl:hover,.rl:focus-visible{transform:scale(1.04);box-shadow:0 8px 20px rgba(12,26,54,.25)}
+.rl img{width:100%;height:100%;object-fit:cover;display:block}
+.st{position:absolute;left:4px;right:4px;bottom:4px;border-radius:6px;font-size:10px;font-weight:800;color:#fff;padding:2px 4px;text-align:center}
+.sel{outline:3px solid var(--y);outline-offset:2px}
+@media(max-width:600px){.d{min-height:60px;padding:3px}.st{font-size:0;height:8px;padding:0}.d .n{font-size:11px}}
+</style>
+<main class="wrap"><section>
+<div class="tabs" id="tabs"></div>
+<div class="dow"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
+<div class="cal" id="cal"></div>
+</section></main>
+
+<style>
+.pane{position:fixed;inset:0;background:rgba(5,10,24,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.pane.open{display:flex}
+.box{background:var(--card);border-radius:24px;max-width:980px;width:100%;max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:26px;padding:24px;position:relative}
+.close{position:absolute;right:14px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:24px}
+.phone{background:#000;border-radius:28px;padding:10px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.phone video,.phone img{width:100%;aspect-ratio:9/16;border-radius:20px;display:block;background:#111;object-fit:cover}
+.tl{position:relative;height:28px;margin-top:12px}
+.tl .tr{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:var(--line)}
+.tl .pl{position:absolute;left:0;top:12px;height:4px;border-radius:2px;background:var(--y)}
+.mk{position:absolute;top:4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--aj);border:3px solid var(--card);padding:0}
+.info h2{margin:0 0 4px;font-size:clamp(22px,2.6vw,30px);line-height:1.1}
+.info .dt{color:var(--mute);font-size:14px}
+.pill{display:inline-block;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:800;color:#fff;margin-top:10px}
+.cm{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.cm li{background:var(--bg);border-radius:14px;padding:10px 14px;font-size:15px}
+.cm .tm{border:0;background:var(--y);color:var(--n);font-weight:800;border-radius:8px;padding:2px 8px;margin-right:8px;min-height:30px}
+.cm small{color:var(--mute);display:block;font-size:13px}
+.add{display:grid;gap:8px;margin-top:8px}
+.leg2{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:14px;white-space:pre-wrap}
+.leg2 b{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.lk{color:var(--ink);font-weight:700;font-size:14px}
+.add input,.add textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;font:16px Montserrat,sans-serif;background:var(--card);color:var(--ink)}
+.add textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.b{border:0;border-radius:14px;padding:14px 20px;font-weight:800;min-height:48px;transition:transform .15s,box-shadow .15s}
+.b:hover{transform:scale(1.03);box-shadow:0 8px 18px rgba(12,26,54,.2)}
+.b.ok{background:var(--ok);color:#fff}.b.aj{background:var(--aj);color:#fff}.b.y{background:var(--y);color:var(--n)}.b.g{background:var(--bg);color:var(--ink)}
+@media(max-width:760px){.pane{padding:0}.box{grid-template-columns:minmax(0,1fr);border-radius:0;max-height:100vh;height:100vh;padding:60px 16px 30px}.phone{max-width:320px;margin:0 auto}}
+</style>
+<div class="pane" id="pane" role="dialog" aria-modal="true"><div class="box">
+<button class="close" id="close" aria-label="Fechar">×</button>
+<div><div class="phone" id="ph"></div><div class="tl" id="tl"><div class="tr"></div><div class="pl" id="pl"></div></div></div>
+<div class="info">
+<h2 id="vt"></h2><div class="dt" id="vd"></div><span class="pill" id="vs"></span> <span class="dt" id="vq"></span>
+<ul class="cm" id="cm"></ul>
+<div class="add"><input id="nm" placeholder="Seu nome" autocomplete="name">
+<textarea id="tx" placeholder="O que mudar neste momento do vídeo?"></textarea>
+<div class="row" style="margin-top:0"><button class="b y" id="send">Comentar em <span id="at">0:00</span></button></div></div>
+<div class="row"><button class="b ok" id="ap">Aprovar vídeo</button><button class="b aj" id="aj">Pedir ajuste</button><button class="b g" id="nx">Próximo →</button></div>
+<div class="leg2"><b>Legenda do post</b><span id="lg"></span></div>
+<div class="row"><button class="b g" id="cp">Copiar legenda</button><a class="b g lk" id="dl" href="#" download style="text-decoration:none;display:inline-flex;align-items:center">Baixar vídeo</a></div>
+</div></div></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>

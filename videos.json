@@ -1,0 +1,204 @@
+{
+ "cliente": "hfj",
+ "nome": "HFJ Soluções Elétricas",
+ "videos": [
+  {
+   "id": "01-painel",
+   "data": "2026-12-09",
+   "titulo": "3 sinais de que o painel vai parar",
+   "versao": 1,
+   "arquivo": "videos/01-painel-v1.mp4",
+   "capa": "capas/01-painel.jpg",
+   "legenda": "Seu painel dá sinais antes de parar a produção. Reconhece algum desses? Fale com a HFJ e agende uma inspeção. #manutencaoindustrial #paineleletrico #eletricaindustrial"
+  },
+  {
+   "id": "02-natal",
+   "data": "2026-12-11",
+   "titulo": "Decoração de Natal no condomínio",
+   "versao": 1,
+   "arquivo": "videos/02-natal-v1.mp4",
+   "capa": "capas/02-natal.jpg",
+   "legenda": "Decoração de Natal no condomínio sem susto. Salve e mande para o seu síndico. #sindico #condominio #natalseguro"
+  },
+  {
+   "id": "03-mito",
+   "data": "2026-12-12",
+   "titulo": "Mito ou verdade do disjuntor",
+   "versao": 1,
+   "arquivo": "videos/03-mito-v1.mp4",
+   "capa": "capas/03-mito.jpg",
+   "legenda": "O disjuntor não é o problema, ele é o aviso. Você já ouviu esse conselho por aí? #disjuntor #segurancaeletrica #eletricista"
+  },
+  {
+   "id": "04-duas-empresas",
+   "data": "2026-12-14",
+   "titulo": "Duas empresas, o mesmo painel",
+   "versao": 1,
+   "arquivo": "videos/04-duas-empresas-v1.mp4",
+   "capa": "capas/04-duas-empresas.jpg",
+   "legenda": "Corretiva conserta. Preventiva evita. Qual delas a sua empresa faz hoje? #manutencaopreventiva #qgbt #eletricaindustrial"
+  },
+  {
+   "id": "05-recesso-fabrica",
+   "data": "2026-12-16",
+   "titulo": "Enquanto a fábrica descansa",
+   "versao": 1,
+   "arquivo": "videos/05-recesso-fabrica-v1.mp4",
+   "capa": "capas/05-recesso-fabrica.jpg",
+   "legenda": "Parada de fim de ano é a melhor hora para a manutenção elétrica. Garanta a sua data com a HFJ. #feriascoletivas #manutencaopreventiva #industria"
+  },
+  {
+   "id": "06-dr",
+   "data": "2026-12-18",
+   "titulo": "Quem protege você do choque",
+   "versao": 1,
+   "arquivo": "videos/06-dr-v1.mp4",
+   "capa": "capas/06-dr.jpg",
+   "legenda": "Disjuntor protege o fio. DR protege as pessoas. Seu quadro tem os dois? #dr #nbr5410 #segurancaeletrica"
+  },
+  {
+   "id": "07-retrofit",
+   "data": "2026-12-21",
+   "titulo": "A máquina que ganhou vida nova",
+   "versao": 1,
+   "arquivo": "videos/07-retrofit-v1.mp4",
+   "capa": "capas/07-retrofit.jpg",
+   "legenda": "Sua máquina pode ganhar uma vida nova. Conheça o retrofit com a HFJ. #retrofit #automacaoindustrial #clp"
+  },
+  {
+   "id": "08-recesso-empresa",
+   "data": "2026-12-23",
+   "titulo": "Antes de fechar para o recesso",
+   "versao": 1,
+   "arquivo": "videos/08-recesso-empresa-v1.mp4",
+   "capa": "capas/08-recesso-empresa.jpg",
+   "legenda": "Checklist elétrico antes do recesso. Salve e mande para quem fecha a empresa. #recesso #dps #segurancaeletrica"
+  },
+  {
+   "id": "09-natal",
+   "data": "2026-12-25",
+   "titulo": "Feliz Natal",
+   "versao": 1,
+   "arquivo": "videos/09-natal-v1.mp4",
+   "capa": "capas/09-natal.jpg",
+   "legenda": "Obrigado por 2026. Feliz Natal de toda a equipe HFJ! #feliznatal #hfjsolucoes"
+  },
+  {
+   "id": "j01-ano-novo",
+   "data": "2027-01-01",
+   "titulo": "Feliz 2027",
+   "versao": 1,
+   "arquivo": "videos/j01-ano-novo-v1.mp4",
+   "capa": "capas/j01-ano-novo.jpg",
+   "legenda": "Que 2027 venha com energia de sobra. Feliz Ano Novo! #feliz2027 #hfjsolucoes"
+  },
+  {
+   "id": "j02-volta-fabrica",
+   "data": "2027-01-04",
+   "titulo": "Segunda-feira, a fábrica volta",
+   "versao": 1,
+   "arquivo": "videos/j02-volta-fabrica-v1.mp4",
+   "capa": "capas/j02-volta-fabrica.jpg",
+   "legenda": "A volta das férias também precisa de cuidado com a parte elétrica. Comece o ano sem susto. #industria #manutencaoeletrica"
+  },
+  {
+   "id": "j03-ar-condicionado",
+   "data": "2027-01-06",
+   "titulo": "O ar-condicionado e o disjuntor",
+   "versao": 1,
+   "arquivo": "videos/j03-ar-condicionado-v1.mp4",
+   "capa": "capas/j03-ar-condicionado.jpg",
+   "legenda": "O calor chegou e o disjuntor não aguenta? Pode ser o circuito. #arcondicionado #disjuntor #verao"
+  },
+  {
+   "id": "j04-fio-quente",
+   "data": "2027-01-08",
+   "titulo": "Fio quente é normal?",
+   "versao": 1,
+   "arquivo": "videos/j04-fio-quente-v1.mp4",
+   "capa": "capas/j04-fio-quente.jpg",
+   "legenda": "Tomada quente não é culpa do verão. Fique de olho! #segurancaeletrica #mitoouverdade"
+  },
+  {
+   "id": "j05-fator-potencia",
+   "data": "2027-01-11",
+   "titulo": "O fator de potência na conta",
+   "versao": 1,
+   "arquivo": "videos/j05-fator-potencia-v1.mp4",
+   "capa": "capas/j05-fator-potencia.jpg",
+   "legenda": "Procure \"excedente de reativo\" na conta de energia da sua indústria. Achou? A gente explica. #fatordepotencia #energiaindustrial"
+  },
+  {
+   "id": "j06-raio-surto",
+   "data": "2027-01-13",
+   "titulo": "Raio caiu longe, o equipamento queimou",
+   "versao": 1,
+   "arquivo": "videos/j06-raio-surto-v1.mp4",
+   "capa": "capas/j06-raio-surto.jpg",
+   "legenda": "O raio caiu longe, mas o prejuízo chegou perto. Seu quadro tem DPS? #dps #tempestade #condominio"
+  },
+  {
+   "id": "j07-bastidores",
+   "data": "2027-01-15",
+   "titulo": "Do projeto ao painel pronto",
+   "versao": 1,
+   "arquivo": "videos/j07-bastidores-v1.mp4",
+   "capa": "capas/j07-bastidores.jpg",
+   "legenda": "Um painel bem feito começa no papel. Bastidores da HFJ. #paineleletrico #bastidores #automacaoindustrial"
+  },
+  {
+   "id": "j08-quadro-condominio",
+   "data": "2027-01-18",
+   "titulo": "O quadro que ninguém entendia",
+   "versao": 1,
+   "arquivo": "videos/j08-quadro-condominio-v1.mp4",
+   "capa": "capas/j08-quadro-condominio.jpg",
+   "legenda": "Quadro organizado é segurança na hora que mais importa. Mande para o seu síndico. #sindico #quadroeletrico #condominio"
+  },
+  {
+   "id": "j09-cinco-sinais",
+   "data": "2027-01-20",
+   "titulo": "5 sinais de que o prédio precisa de revisão",
+   "versao": 1,
+   "arquivo": "videos/j09-cinco-sinais-v1.mp4",
+   "capa": "capas/j09-cinco-sinais.jpg",
+   "legenda": "Quantos desses sinais o seu prédio tem? Conta pra gente. #sindico #condominio #manutencaopredial"
+  },
+  {
+   "id": "j10-art",
+   "data": "2027-01-22",
+   "titulo": "Por que o projeto precisa de ART",
+   "versao": 1,
+   "arquivo": "videos/j10-art-v1.mp4",
+   "capa": "capas/j10-art.jpg",
+   "legenda": "Projeto elétrico com ART é projeto com responsável. Tem alguma dúvida? Manda nos comentários. #art #crea #projetoeletrico"
+  },
+  {
+   "id": "j11-clp",
+   "data": "2027-01-25",
+   "titulo": "O cérebro da máquina",
+   "versao": 1,
+   "arquivo": "videos/j11-clp-v1.mp4",
+   "capa": "capas/j11-clp.jpg",
+   "legenda": "Sentidos, cérebro e músculos: é assim que uma máquina automatizada funciona. #clp #automacaoindustrial"
+  },
+  {
+   "id": "j12-energia-voltou",
+   "data": "2027-01-27",
+   "titulo": "A energia voltou. E agora?",
+   "versao": 1,
+   "arquivo": "videos/j12-energia-voltou-v1.mp4",
+   "capa": "capas/j12-energia-voltou.jpg",
+   "legenda": "Salve para a próxima tempestade. #quedadeenergia #tempestade #segurancaeletrica"
+  },
+  {
+   "id": "j13-ano-planejado",
+   "data": "2027-01-29",
+   "titulo": "O ano da manutenção, mês a mês",
+   "versao": 1,
+   "arquivo": "videos/j13-ano-planejado-v1.mp4",
+   "capa": "capas/j13-ano-planejado.jpg",
+   "legenda": "Manutenção boa é manutenção planejada. Vamos montar o seu calendário de 2027? #manutencaopreventiva #planejamento"
+  }
+ ]
+}
