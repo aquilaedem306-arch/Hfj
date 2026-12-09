@@ -12,6 +12,15 @@
    "legenda": "Seu painel dá sinais antes de parar a produção. Reconhece algum desses? Fale com a HFJ e agende uma inspeção. #manutencaoindustrial #paineleletrico #eletricaindustrial"
   },
   {
+   "id": "x-d10",
+   "data": "2026-12-10",
+   "titulo": "O benjamim de Natal",
+   "versao": 1,
+   "arquivo": "videos/x-d10-v1.mp4",
+   "capa": "capas/x-d10.jpg",
+   "legenda": "Natal iluminado sim, tomada derretida não. Uma tomada por aparelho de maior consumo. #natal #segurancaeletrica"
+  },
+  {
    "id": "02-natal",
    "data": "2026-12-11",
    "titulo": "Decoração de Natal no condomínio",
@@ -39,6 +48,15 @@
    "legenda": "Corretiva conserta. Preventiva evita. Qual delas a sua empresa faz hoje? #manutencaopreventiva #qgbt #eletricaindustrial"
   },
   {
+   "id": "x-d15",
+   "data": "2026-12-15",
+   "titulo": "Expectativa x realidade do pisca-pisca",
+   "versao": 1,
+   "arquivo": "videos/x-d15-v1.mp4",
+   "capa": "capas/x-d15.jpg",
+   "legenda": "Chuva + extensão comum no jardim não combinam. Use material próprio para área externa. #pisca #natal"
+  },
+  {
    "id": "05-recesso-fabrica",
    "data": "2026-12-16",
    "titulo": "Enquanto a fábrica descansa",
@@ -46,6 +64,15 @@
    "arquivo": "videos/05-recesso-fabrica-v1.mp4",
    "capa": "capas/05-recesso-fabrica.jpg",
    "legenda": "Parada de fim de ano é a melhor hora para a manutenção elétrica. Garanta a sua data com a HFJ. #feriascoletivas #manutencaopreventiva #industria"
+  },
+  {
+   "id": "x-d17",
+   "data": "2026-12-17",
+   "titulo": "Coisas que eletricista ouve no Natal",
+   "versao": 1,
+   "arquivo": "videos/x-d17-v1.mp4",
+   "capa": "capas/x-d17.jpg",
+   "legenda": "Qual dessas você já falou? 😅 #eletricista #natal"
   },
   {
    "id": "06-dr",
@@ -57,6 +84,15 @@
    "legenda": "Disjuntor protege o fio. DR protege as pessoas. Seu quadro tem os dois? #dr #nbr5410 #segurancaeletrica"
   },
   {
+   "id": "x-d20",
+   "data": "2026-12-20",
+   "titulo": "Antes de viajar",
+   "versao": 1,
+   "arquivo": "videos/x-d20-v1.mp4",
+   "capa": "capas/x-d20.jpg",
+   "legenda": "Temporal de verão não tira férias. Antes de viajar, tire da tomada o que não precisa ficar ligado. #viagem #raio"
+  },
+  {
    "id": "07-retrofit",
    "data": "2026-12-21",
    "titulo": "A máquina que ganhou vida nova",
@@ -64,6 +100,15 @@
    "arquivo": "videos/07-retrofit-v1.mp4",
    "capa": "capas/07-retrofit.jpg",
    "legenda": "Sua máquina pode ganhar uma vida nova. Conheça o retrofit com a HFJ. #retrofit #automacaoindustrial #clp"
+  },
+  {
+   "id": "x-d22",
+   "data": "2026-12-22",
+   "titulo": "Pequenos sinais",
+   "versao": 1,
+   "arquivo": "videos/x-d22-v1.mp4",
+   "capa": "capas/x-d22.jpg",
+   "legenda": "Reconheceu algum na sua casa ou empresa? Sinal pequeno hoje é problema grande amanhã. #manutencao"
   },
   {
    "id": "08-recesso-empresa",
@@ -75,6 +120,15 @@
    "legenda": "Checklist elétrico antes do recesso. Salve e mande para quem fecha a empresa. #recesso #dps #segurancaeletrica"
   },
   {
+   "id": "x-d24",
+   "data": "2026-12-24",
+   "titulo": "Feliz véspera",
+   "versao": 1,
+   "arquivo": "videos/x-d24-v1.mp4",
+   "capa": "capas/x-d24.jpg",
+   "legenda": "Boas festas para você e sua família. Que a única coisa piscando hoje seja a árvore. #feliznatal"
+  },
+  {
    "id": "09-natal",
    "data": "2026-12-25",
    "titulo": "Feliz Natal",
@@ -82,6 +136,51 @@
    "arquivo": "videos/09-natal-v1.mp4",
    "capa": "capas/09-natal.jpg",
    "legenda": "Obrigado por 2026. Feliz Natal de toda a equipe HFJ! #feliznatal #hfjsolucoes"
+  },
+  {
+   "id": "x-d27",
+   "data": "2026-12-27",
+   "titulo": "A ceia que caiu",
+   "versao": 1,
+   "arquivo": "videos/x-d27-v1.mp4",
+   "capa": "capas/x-d27.jpg",
+   "legenda": "Ano Novo vem aí: evite o apagão da ceia. Aparelho que esquenta pede tomada só para ele. #anonovo"
+  },
+  {
+   "id": "x-d28",
+   "data": "2026-12-28",
+   "titulo": "Mito ou verdade: chave do chuveiro",
+   "versao": 1,
+   "arquivo": "videos/x-d28-v1.mp4",
+   "capa": "capas/x-d28.jpg",
+   "legenda": "Verão e banho quente: desligue o chuveiro antes de mudar a chave. #chuveiro"
+  },
+  {
+   "id": "x-d29",
+   "data": "2026-12-29",
+   "titulo": "POV: você chamou a HFJ",
+   "versao": 1,
+   "arquivo": "videos/x-d29-v1.mp4",
+   "capa": "capas/x-d29.jpg",
+   "legenda": "É assim que tem que ser: segurança do começo ao fim. #eletricista"
+  },
+  {
+   "id": "x-d30",
+   "data": "2026-12-30",
+   "titulo": "Lista para 2027",
+   "versao": 1,
+   "arquivo": "videos/x-d30-v1.mp4",
+   "capa": "capas/x-d30.jpg",
+   "legenda": "Essa meta a gente ajuda a cumprir. Comece 2027 com a instalação em dia. #metas2027"
+  },
+  {
+   "id": "x-d31",
+   "data": "2026-12-31",
+   "titulo": "Contagem regressiva",
+   "versao": 1,
+   "arquivo": "videos/x-d31-v1.mp4",
+   "capa": "capas/x-d31.jpg",
+   "legenda": "Feliz Ano Novo! Obrigado pela confiança em 2026. #reveillon"
   },
   {
    "id": "j01-ano-novo",
@@ -93,6 +192,15 @@
    "legenda": "Que 2027 venha com energia de sobra. Feliz Ano Novo! #feliz2027 #hfjsolucoes"
   },
   {
+   "id": "x-j03",
+   "data": "2027-01-03",
+   "titulo": "O ar-condicionado novo",
+   "versao": 1,
+   "arquivo": "videos/x-j03-v1.mp4",
+   "capa": "capas/x-j03.jpg",
+   "legenda": "Comprou ar novo? Antes de ligar, fale com a gente: ele pede circuito próprio. #arcondicionado #verao"
+  },
+  {
    "id": "j02-volta-fabrica",
    "data": "2027-01-04",
    "titulo": "Segunda-feira, a fábrica volta",
@@ -100,6 +208,15 @@
    "arquivo": "videos/j02-volta-fabrica-v1.mp4",
    "capa": "capas/j02-volta-fabrica.jpg",
    "legenda": "A volta das férias também precisa de cuidado com a parte elétrica. Comece o ano sem susto. #industria #manutencaoeletrica"
+  },
+  {
+   "id": "x-j05",
+   "data": "2027-01-05",
+   "titulo": "Expectativa x realidade: o calor",
+   "versao": 1,
+   "arquivo": "videos/x-j05-v1.mp4",
+   "capa": "capas/x-j05.jpg",
+   "legenda": "Mais aparelhos, mesma instalação de anos atrás? #verao #quadroeletrico"
   },
   {
    "id": "j03-ar-condicionado",
@@ -111,6 +228,15 @@
    "legenda": "O calor chegou e o disjuntor não aguenta? Pode ser o circuito. #arcondicionado #disjuntor #verao"
   },
   {
+   "id": "x-j07",
+   "data": "2027-01-07",
+   "titulo": "Raio não avisa",
+   "versao": 1,
+   "arquivo": "videos/x-j07-v1.mp4",
+   "capa": "capas/x-j07.jpg",
+   "legenda": "Em temporal forte, tire da tomada os aparelhos mais sensíveis. #raio #temporal"
+  },
+  {
    "id": "j04-fio-quente",
    "data": "2027-01-08",
    "titulo": "Fio quente é normal?",
@@ -118,6 +244,15 @@
    "arquivo": "videos/j04-fio-quente-v1.mp4",
    "capa": "capas/j04-fio-quente.jpg",
    "legenda": "Tomada quente não é culpa do verão. Fique de olho! #segurancaeletrica #mitoouverdade"
+  },
+  {
+   "id": "x-j10",
+   "data": "2027-01-10",
+   "titulo": "Coisas que eletricista ouve na empresa",
+   "versao": 1,
+   "arquivo": "videos/x-j10-v1.mp4",
+   "capa": "capas/x-j10.jpg",
+   "legenda": "Volta das férias coletivas: hora de revisar. #industria #manutencao"
   },
   {
    "id": "j05-fator-potencia",
@@ -129,6 +264,15 @@
    "legenda": "Procure \"excedente de reativo\" na conta de energia da sua indústria. Achou? A gente explica. #fatordepotencia #energiaindustrial"
   },
   {
+   "id": "x-j12",
+   "data": "2027-01-12",
+   "titulo": "O fio que esquenta",
+   "versao": 1,
+   "arquivo": "videos/x-j12-v1.mp4",
+   "capa": "capas/x-j12.jpg",
+   "legenda": "Fio quente não é normal. É fio subdimensionado ou sobrecarregado. #instalacaoeletrica"
+  },
+  {
    "id": "j06-raio-surto",
    "data": "2027-01-13",
    "titulo": "Raio caiu longe, o equipamento queimou",
@@ -136,6 +280,15 @@
    "arquivo": "videos/j06-raio-surto-v1.mp4",
    "capa": "capas/j06-raio-surto.jpg",
    "legenda": "O raio caiu longe, mas o prejuízo chegou perto. Seu quadro tem DPS? #dps #tempestade #condominio"
+  },
+  {
+   "id": "x-j14",
+   "data": "2027-01-14",
+   "titulo": "POV: o quadro do condomínio",
+   "versao": 1,
+   "arquivo": "videos/x-j14-v1.mp4",
+   "capa": "capas/x-j14.jpg",
+   "legenda": "Síndico, quando foi a última revisão do quadro? #condominio"
   },
   {
    "id": "j07-bastidores",
@@ -147,6 +300,15 @@
    "legenda": "Um painel bem feito começa no papel. Bastidores da HFJ. #paineleletrico #bastidores #automacaoindustrial"
   },
   {
+   "id": "x-j17",
+   "data": "2027-01-17",
+   "titulo": "Piscina e extensão",
+   "versao": 1,
+   "arquivo": "videos/x-j17-v1.mp4",
+   "capa": "capas/x-j17.jpg",
+   "legenda": "Verão com segurança: água e eletricidade sempre longe uma da outra. #piscina #verao"
+  },
+  {
    "id": "j08-quadro-condominio",
    "data": "2027-01-18",
    "titulo": "O quadro que ninguém entendia",
@@ -154,6 +316,15 @@
    "arquivo": "videos/j08-quadro-condominio-v1.mp4",
    "capa": "capas/j08-quadro-condominio.jpg",
    "legenda": "Quadro organizado é segurança na hora que mais importa. Mande para o seu síndico. #sindico #quadroeletrico #condominio"
+  },
+  {
+   "id": "x-j19",
+   "data": "2027-01-19",
+   "titulo": "Mito ou verdade: o DR",
+   "versao": 1,
+   "arquivo": "videos/x-j19-v1.mp4",
+   "capa": "capas/x-j19.jpg",
+   "legenda": "Se o DR desarma, ele encontrou fuga de corrente. Ele trabalha por você. #dr #seguranca"
   },
   {
    "id": "j09-cinco-sinais",
@@ -165,6 +336,15 @@
    "legenda": "Quantos desses sinais o seu prédio tem? Conta pra gente. #sindico #condominio #manutencaopredial"
   },
   {
+   "id": "x-j21",
+   "data": "2027-01-21",
+   "titulo": "Antes e depois do quadro",
+   "versao": 1,
+   "arquivo": "videos/x-j21-v1.mp4",
+   "capa": "capas/x-j21.jpg",
+   "legenda": "Qual quadro parece o seu? Organização também é segurança. #quadroeletrico"
+  },
+  {
    "id": "j10-art",
    "data": "2027-01-22",
    "titulo": "Por que o projeto precisa de ART",
@@ -172,6 +352,15 @@
    "arquivo": "videos/j10-art-v1.mp4",
    "capa": "capas/j10-art.jpg",
    "legenda": "Projeto elétrico com ART é projeto com responsável. Tem alguma dúvida? Manda nos comentários. #art #crea #projetoeletrico"
+  },
+  {
+   "id": "x-j24",
+   "data": "2027-01-24",
+   "titulo": "O ventilador que balança",
+   "versao": 1,
+   "arquivo": "videos/x-j24-v1.mp4",
+   "capa": "capas/x-j24.jpg",
+   "legenda": "Ventilador balançando pode ser fixação solta. Não espere cair. #ventilador"
   },
   {
    "id": "j11-clp",
@@ -183,6 +372,15 @@
    "legenda": "Sentidos, cérebro e músculos: é assim que uma máquina automatizada funciona. #clp #automacaoindustrial"
   },
   {
+   "id": "x-j26",
+   "data": "2027-01-26",
+   "titulo": "Coisas que eletricista ouve na reforma",
+   "versao": 1,
+   "arquivo": "videos/x-j26-v1.mp4",
+   "capa": "capas/x-j26.jpg",
+   "legenda": "Vai reformar em 2027? Chame a elétrica no começo da obra. #reforma"
+  },
+  {
    "id": "j12-energia-voltou",
    "data": "2027-01-27",
    "titulo": "A energia voltou. E agora?",
@@ -192,6 +390,15 @@
    "legenda": "Salve para a próxima tempestade. #quedadeenergia #tempestade #segurancaeletrica"
   },
   {
+   "id": "x-j28",
+   "data": "2027-01-28",
+   "titulo": "O dia em que a luz voltou",
+   "versao": 1,
+   "arquivo": "videos/x-j28-v1.mp4",
+   "capa": "capas/x-j28.jpg",
+   "legenda": "DPS: o segurança do seu quadro contra surtos. #dps #surto"
+  },
+  {
    "id": "j13-ano-planejado",
    "data": "2027-01-29",
    "titulo": "O ano da manutenção, mês a mês",
@@ -199,6 +406,15 @@
    "arquivo": "videos/j13-ano-planejado-v1.mp4",
    "capa": "capas/j13-ano-planejado.jpg",
    "legenda": "Manutenção boa é manutenção planejada. Vamos montar o seu calendário de 2027? #manutencaopreventiva #planejamento"
+  },
+  {
+   "id": "x-j31",
+   "data": "2027-01-31",
+   "titulo": "Janeiro passou",
+   "versao": 1,
+   "arquivo": "videos/x-j31-v1.mp4",
+   "capa": "capas/x-j31.jpg",
+   "legenda": "Obrigado por acompanhar a gente em janeiro. Fevereiro tem mais! #hfj"
   }
  ]
 }
