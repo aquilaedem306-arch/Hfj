@@ -1,0 +1,12 @@
+# Configuração do Worker na conta pessoal da Cloudflare.
+# O número do banco (database_id) é preenchido sozinho pelo envio automático do GitHub.
+name = "edemaquila-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "edemaquila"
+database_id = "__D1_ID__"
+migrations_dir = "migrations"
