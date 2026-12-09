@@ -48,13 +48,13 @@
    "legenda": "O disjuntor não é o problema, ele é o aviso. Você já ouviu esse conselho por aí? #disjuntor #segurancaeletrica #eletricista"
   },
   {
-   "id": "04-duas-empresas",
+   "id": "x-quem",
    "data": "2026-12-14",
-   "titulo": "Duas empresas, o mesmo painel",
+   "titulo": "Quem é quem na HFJ",
    "versao": 1,
-   "arquivo": "videos/04-duas-empresas-v1.mp4",
-   "capa": "capas/04-duas-empresas.jpg",
-   "legenda": "Corretiva conserta. Preventiva evita. Qual delas a sua empresa faz hoje? #manutencaopreventiva #qgbt #eletricaindustrial"
+   "arquivo": "videos/x-quem-v1.mp4",
+   "capa": "capas/x-quem.jpg",
+   "legenda": "Prazer, essa é a equipe que vai aparecer por aqui! 👷‍♂️⚡ O dono, o técnico e a engenheira vão te mostrar, de um jeito leve, como cuidar da elétrica da sua casa e da sua empresa. Qual deles você mais quer ver em ação?"
   },
   {
    "id": "x-d15",
@@ -487,6 +487,16 @@
    "arquivo": "videos/x-j31-v1.mp4",
    "capa": "capas/x-j31.jpg",
    "legenda": "Obrigado por acompanhar a gente em janeiro. Fevereiro tem mais! #hfj"
+  }
+ ],
+ "fora_do_calendario": [
+  {
+   "id": "04-duas-empresas",
+   "titulo": "Duas empresas, o mesmo painel",
+   "versao": 1,
+   "arquivo": "videos/04-duas-empresas-v1.mp4",
+   "capa": "capas/04-duas-empresas.jpg",
+   "legenda": "Corretiva conserta. Preventiva evita. Qual delas a sua empresa faz hoje? #manutencaopreventiva #qgbt #eletricaindustrial"
   }
  ]
 }
