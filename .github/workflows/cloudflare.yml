@@ -29,6 +29,15 @@ jobs:
       - name: Instalar ferramentas
         run: npm ci
 
+      - name: Descobrir a conta
+        run: |
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id // empty')
+          fi
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "A chave não mostra nenhuma conta"; exit 1; }
+          echo "CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID" >> $GITHUB_ENV
+          echo "Conta encontrada."
+
       - name: Garantir o endereço workers.dev da conta
         run: |
           API=https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain
