@@ -8,6 +8,8 @@
 //   POST /api/admin/resolver       -> {id, resolvido}
 //   POST /api/admin/apagar         -> {tabela:'comentarios'|'status', id}
 
+import PAINEL from './painel.html';
+
 const ORIGEM_OK = /^https:\/\/([a-z0-9-]+\.)*edemaquila\.com\.br$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const STATUS_OK = ['aprovado', 'ajuste', 'aguardando'];
 const DIAS_LOGIN = 30;
@@ -91,7 +93,9 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
 
     try {
-      if (p === '/' || p === '/api') return json(req, { ok: true, servico: 'edemaquila-api' });
+      if ((p === '/' || p === '/painel') && req.method === 'GET')
+        return new Response(PAINEL, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+      if (p === '/api') return json(req, { ok: true, servico: 'edemaquila-api' });
 
       // ----- página do cliente -----
       const m = p.match(/^\/api\/c\/([a-z0-9-]{1,40})$/);

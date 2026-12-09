@@ -10,3 +10,8 @@ binding = "DB"
 database_name = "edemaquila"
 database_id = "__D1_ID__"
 migrations_dir = "migrations"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
