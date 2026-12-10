@@ -348,6 +348,24 @@
    "legenda": "Mais aparelhos, mesma instalação de anos atrás? #verao #quadroeletrico"
   },
   {
+   "id": "car-conta",
+   "tipo": "carrossel",
+   "data": "2027-01-05",
+   "titulo": "Carrossel: 5 hábitos que aumentam a conta de luz",
+   "versao": 1,
+   "arquivo": "carrosseis/car-conta.zip",
+   "capa": "carrosseis/car-conta/1.jpg",
+   "imagens": [
+    "carrosseis/car-conta/1.jpg",
+    "carrosseis/car-conta/2.jpg",
+    "carrosseis/car-conta/3.jpg",
+    "carrosseis/car-conta/4.jpg",
+    "carrosseis/car-conta/5.jpg",
+    "carrosseis/car-conta/6.jpg"
+   ],
+   "legenda": "A conta de janeiro chegou mais alta? Às vezes o vilão está nos pequenos hábitos. Quantos desses você tem em casa? Conta aqui nos comentários. #contadeluz #economiadeenergia #eletricista"
+  },
+  {
    "id": "j03-ar-condicionado",
    "data": "2027-01-06",
    "titulo": "O ar-condicionado e o disjuntor",
@@ -364,6 +382,24 @@
    "arquivo": "videos/x-j07-v1.mp4",
    "capa": "capas/x-j07.jpg",
    "legenda": "Em temporal forte, tire da tomada os aparelhos mais sensíveis. #raio #temporal"
+  },
+  {
+   "id": "car-mitos",
+   "tipo": "carrossel",
+   "data": "2027-01-07",
+   "titulo": "Carrossel: mito ou verdade, 4 dúvidas comuns",
+   "versao": 1,
+   "arquivo": "carrosseis/car-mitos.zip",
+   "capa": "carrosseis/car-mitos/1.jpg",
+   "imagens": [
+    "carrosseis/car-mitos/1.jpg",
+    "carrosseis/car-mitos/2.jpg",
+    "carrosseis/car-mitos/3.jpg",
+    "carrosseis/car-mitos/4.jpg",
+    "carrosseis/car-mitos/5.jpg",
+    "carrosseis/car-mitos/6.jpg"
+   ],
+   "legenda": "Quantas você acertou? Conta aqui nos comentários e mande para quem sempre ouviu essas histórias. #mitoouverdade #eletricidade #dicasdecasa"
   },
   {
    "id": "j04-fio-quente",
@@ -411,6 +447,24 @@
    "legenda": "Fio quente não é normal. É fio subdimensionado ou sobrecarregado. #instalacaoeletrica"
   },
   {
+   "id": "car-criancas",
+   "tipo": "carrossel",
+   "data": "2027-01-12",
+   "titulo": "Carrossel: crianças de férias em casa",
+   "versao": 1,
+   "arquivo": "carrosseis/car-criancas.zip",
+   "capa": "carrosseis/car-criancas/1.jpg",
+   "imagens": [
+    "carrosseis/car-criancas/1.jpg",
+    "carrosseis/car-criancas/2.jpg",
+    "carrosseis/car-criancas/3.jpg",
+    "carrosseis/car-criancas/4.jpg",
+    "carrosseis/car-criancas/5.jpg",
+    "carrosseis/car-criancas/6.jpg"
+   ],
+   "legenda": "Férias é criança em casa o dia inteiro, e curiosidade não tem hora. Salve esta lista e mande para quem tem criança por perto. #ferias #segurancainfantil #segurancaeletrica"
+  },
+  {
    "id": "j06-raio-surto",
    "data": "2027-01-13",
    "titulo": "Raio caiu longe, o equipamento queimou",
@@ -427,6 +481,24 @@
    "arquivo": "videos/x-j14-v1.mp4",
    "capa": "capas/x-j14.jpg",
    "legenda": "Síndico, quando foi a última revisão do quadro? #condominio"
+  },
+  {
+   "id": "car-quadro",
+   "tipo": "carrossel",
+   "data": "2027-01-14",
+   "titulo": "Carrossel: como ler o seu quadro de luz",
+   "versao": 1,
+   "arquivo": "carrosseis/car-quadro.zip",
+   "capa": "carrosseis/car-quadro/1.jpg",
+   "imagens": [
+    "carrosseis/car-quadro/1.jpg",
+    "carrosseis/car-quadro/2.jpg",
+    "carrosseis/car-quadro/3.jpg",
+    "carrosseis/car-quadro/4.jpg",
+    "carrosseis/car-quadro/5.jpg",
+    "carrosseis/car-quadro/6.jpg"
+   ],
+   "legenda": "Você sabe para que serve cada coisa no seu quadro de luz? Salve este post: numa emergência, faz diferença saber onde desligar. #quadrodeluz #disjuntor #eletricista"
   },
   {
    "id": "j07-bastidores",
@@ -474,6 +546,23 @@
    "legenda": "Se o DR desarma, ele encontrou fuga de corrente. Ele trabalha por você. #dr #seguranca"
   },
   {
+   "id": "car-ar",
+   "tipo": "carrossel",
+   "data": "2027-01-19",
+   "titulo": "Carrossel: antes de comprar um ar-condicionado",
+   "versao": 1,
+   "arquivo": "carrosseis/car-ar.zip",
+   "capa": "carrosseis/car-ar/1.jpg",
+   "imagens": [
+    "carrosseis/car-ar/1.jpg",
+    "carrosseis/car-ar/2.jpg",
+    "carrosseis/car-ar/3.jpg",
+    "carrosseis/car-ar/4.jpg",
+    "carrosseis/car-ar/5.jpg"
+   ],
+   "legenda": "Vai comprar ar-condicionado neste calor? Antes de escolher o modelo, veja se a sua casa está pronta para ele. Salve para consultar na hora da compra. #arcondicionado #verao #eletricista"
+  },
+  {
    "id": "j09-cinco-sinais",
    "data": "2027-01-20",
    "titulo": "5 sinais de que o prédio precisa de revisão",
@@ -490,6 +579,24 @@
    "arquivo": "videos/x-j21-v1.mp4",
    "capa": "capas/x-j21.jpg",
    "legenda": "Qual quadro parece o seu? Organização também é segurança. #quadroeletrico"
+  },
+  {
+   "id": "car-extensao",
+   "tipo": "carrossel",
+   "data": "2027-01-21",
+   "titulo": "Carrossel: extensão e benjamim sem perigo",
+   "versao": 1,
+   "arquivo": "carrosseis/car-extensao.zip",
+   "capa": "carrosseis/car-extensao/1.jpg",
+   "imagens": [
+    "carrosseis/car-extensao/1.jpg",
+    "carrosseis/car-extensao/2.jpg",
+    "carrosseis/car-extensao/3.jpg",
+    "carrosseis/car-extensao/4.jpg",
+    "carrosseis/car-extensao/5.jpg",
+    "carrosseis/car-extensao/6.jpg"
+   ],
+   "legenda": "Quem nunca precisou de uma extensão? O problema é como a gente usa. Veja os cuidados e mande para quem vive de benjamim. #extensao #benjamim #segurancaeletrica"
   },
   {
    "id": "j10-art",
@@ -537,6 +644,23 @@
    "legenda": "Vai reformar em 2027? Chame a elétrica no começo da obra. #reforma"
   },
   {
+   "id": "car-casanova",
+   "tipo": "carrossel",
+   "data": "2027-01-26",
+   "titulo": "Carrossel: checklist da casa nova",
+   "versao": 1,
+   "arquivo": "carrosseis/car-casanova.zip",
+   "capa": "carrosseis/car-casanova/1.jpg",
+   "imagens": [
+    "carrosseis/car-casanova/1.jpg",
+    "carrosseis/car-casanova/2.jpg",
+    "carrosseis/car-casanova/3.jpg",
+    "carrosseis/car-casanova/4.jpg",
+    "carrosseis/car-casanova/5.jpg"
+   ],
+   "legenda": "Vai se mudar ou alugar uma casa nova? Antes de levar os móveis, faça este checklist da parte elétrica. Salve e mande para quem está de mudança. #casanova #mudanca #eletricista"
+  },
+  {
    "id": "j12-energia-voltou",
    "data": "2027-01-27",
    "titulo": "A energia voltou. E agora?",
@@ -553,6 +677,24 @@
    "arquivo": "videos/x-j28-v1.mp4",
    "capa": "capas/x-j28.jpg",
    "legenda": "DPS: o segurança do seu quadro contra surtos. #dps #surto"
+  },
+  {
+   "id": "car-led",
+   "tipo": "carrossel",
+   "data": "2027-01-28",
+   "titulo": "Carrossel: lâmpada LED compensa?",
+   "versao": 1,
+   "arquivo": "carrosseis/car-led.zip",
+   "capa": "carrosseis/car-led/1.jpg",
+   "imagens": [
+    "carrosseis/car-led/1.jpg",
+    "carrosseis/car-led/2.jpg",
+    "carrosseis/car-led/3.jpg",
+    "carrosseis/car-led/4.jpg",
+    "carrosseis/car-led/5.jpg",
+    "carrosseis/car-led/6.jpg"
+   ],
+   "legenda": "Ainda tem lâmpada antiga em casa? Veja por que vale trocar por LED e o que olhar na hora de comprar. Salve para a próxima ida à loja. #led #economiadeenergia #iluminacao"
   },
   {
    "id": "j13-ano-planejado",
