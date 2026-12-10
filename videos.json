@@ -302,6 +302,25 @@
    "legenda": "Às vezes não adianta remendar: é preciso trocar e começar de novo. Que este ano seja de recomeço por dentro."
   },
   {
+   "id": "car-sab-licoes",
+   "tipo": "carrossel",
+   "data": "2027-01-02",
+   "titulo": "Sábado: o que a elétrica me ensinou sobre a vida",
+   "versao": 1,
+   "arquivo": "carrosseis/car-sab-licoes.zip",
+   "capa": "carrosseis/car-sab-licoes/1.jpg",
+   "imagens": [
+    "carrosseis/car-sab-licoes/1.jpg",
+    "carrosseis/car-sab-licoes/2.jpg",
+    "carrosseis/car-sab-licoes/3.jpg",
+    "carrosseis/car-sab-licoes/4.jpg",
+    "carrosseis/car-sab-licoes/5.jpg",
+    "carrosseis/car-sab-licoes/6.jpg",
+    "carrosseis/car-sab-licoes/7.jpg"
+   ],
+   "legenda": "Cinco lições que a elétrica ensina e que servem para a vida toda. Qual delas você mais precisava ouvir hoje? Salve para lembrar no meio da semana."
+  },
+  {
    "id": "x-j03",
    "data": "2027-01-03",
    "titulo": "O ar-condicionado novo",
