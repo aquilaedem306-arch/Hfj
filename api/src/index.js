@@ -1,7 +1,7 @@
 // API de aprovação de vídeos (Cloudflare Worker + banco D1)
 // Rotas públicas (página de cada cliente):
 //   GET  /api/c/:cliente           -> comentários e status do cliente
-//   POST /api/c/:cliente           -> {tipo:'comentario'|'status', ...}
+//   POST /api/c/:cliente           -> {tipo:'comentario'|'status'|'legenda', ...}
 // Rotas do painel (precisam de login com a senha PAINEL_SENHA):
 //   POST /api/admin/entrar         -> {senha} => {token}
 //   GET  /api/admin/tudo           -> todos os clientes, status e comentários
@@ -74,9 +74,13 @@ async function dadosCliente(env, cli) {
   ).bind(cli).all();
   const status = {};
   for (const r of st.results) status[r.video + '@' + r.versao] = { id: r.id, status: r.status, nome: r.nome, quando: r.quando };
+  const lg = await env.DB.prepare('SELECT video, texto, nome, quando FROM legendas WHERE cliente = ?').bind(cli).all();
+  const legendas = {};
+  for (const r of lg.results) legendas[r.video] = { texto: r.texto, nome: r.nome, quando: r.quando };
   return {
     comentarios: com.results.map(r => ({ ...r, resolvido: !!r.resolvido })),
     status,
+    legendas,
   };
 }
 
@@ -159,6 +163,8 @@ async function rodada(env) {
     }
     const conta = await contaIg(env, p.cliente);
     if (!conta) { await marca(env, p.id, { estado: 'erro', erro: 'Instagram do cliente não está conectado' }); continue; }
+    const lgEd = await env.DB.prepare('SELECT texto FROM legendas WHERE cliente = ? AND video = ?').bind(p.cliente, p.video).first();
+    if (lgEd) p.legenda = lgEd.texto;
     try {
       const c = await igPost('/' + conta.ig_id + '/media', {
         media_type: 'REELS', video_url: p.video_url, caption: p.legenda || '', share_to_feed: 'true', access_token: conta.token,
@@ -250,6 +256,14 @@ export default {
             const s = STATUS_OK.includes(d.status) ? d.status : 'aguardando';
             await env.DB.prepare('INSERT INTO status (cliente, video, versao, status, nome) VALUES (?, ?, ?, ?, ?)')
               .bind(c.id, video, versao, s, nome).run();
+            return json(req, { ok: true });
+          }
+          if (d.tipo === 'legenda') {
+            const texto = String(d.texto == null ? '' : d.texto).replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, 2200);
+            await env.DB.prepare(
+              `INSERT INTO legendas (cliente, video, texto, nome, quando) VALUES (?, ?, ?, ?, datetime('now'))
+               ON CONFLICT(cliente, video) DO UPDATE SET texto = excluded.texto, nome = excluded.nome, quando = excluded.quando`
+            ).bind(c.id, video, texto, nome).run();
             return json(req, { ok: true });
           }
           return json(req, { ok: false, erro: 'tipo desconhecido' }, 400);

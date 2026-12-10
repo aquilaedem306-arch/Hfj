@@ -3,13 +3,14 @@ const ST={aguardando:['Aguardando','var(--wait)'],aprovado:['Aprovado','var(--ok
 const MESN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const API=window.API_URL||'';
 const END=()=>API.replace(/\/+$/,'')+'/api/c/'+encodeURIComponent(CLI);
-let CLI='hfj', V=[], COM=[], STA={}, mes='', cur=null, vid=null;
+let CLI='hfj', V=[], COM=[], STA={}, LEG={}, mes='', cur=null, vid=null, editando=false;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const nice=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})};
 const key=v=>v.id+'@'+v.versao;
 const stOf=v=>(STA[key(v)]&&STA[key(v)].status)||'aguardando';
+const legOf=v=>(LEG[v.id]&&LEG[v.id].texto!=null)?LEG[v.id].texto:(v.legenda||'');
 const comOf=v=>COM.filter(c=>c.video===v.id&&Number(c.versao)===v.versao);
 function note(t){$('#note').textContent=t||'';}
 try{const n=localStorage.getItem('nome');if(n)$('#nm').value=n;}catch(e){}
@@ -21,7 +22,7 @@ async function carregar(){
 }
 async function sync(){
   if(!API){note('Os comentários ainda não estão ligados.');return;}
-  try{const r=await fetch(END(),{cache:'no-store'}); const d=await r.json(); if(d.ok){COM=d.comentarios;STA=d.status;note('');}}
+  try{const r=await fetch(END(),{cache:'no-store'}); const d=await r.json(); if(d.ok){COM=d.comentarios;STA=d.status;LEG=d.legendas||{};note('');}}
   catch(e){note('Não consegui carregar os comentários agora. Tente de novo em instantes.');}
 }
 async function enviar(o){
@@ -43,8 +44,10 @@ function cal(){const [y,m]=mes.split('-').map(Number);const first=new Date(y,m-1
 function render(){prog();tabs();cal();if(cur)head();}
 function head(){const v=cur,s=stOf(v);$('#vt').textContent=v.titulo;$('#vd').textContent='Postagem: '+nice(v.data);
  $('#vs').textContent=ST[s][0];$('#vs').style.background=ST[s][1];$('#vq').textContent=v.versao>1?'versão '+v.versao:'';
- $('#lg').textContent=v.legenda||'';$('#dl').href=v.arquivo;$('#dl').setAttribute('download',v.id+'.mp4');}
-function open(i){cur=V[i];const v=cur;
+ if(!editando)mostraLeg();$('#dl').href=v.arquivo;$('#dl').setAttribute('download',v.id+'.mp4');}
+function mostraLeg(){const v=cur;$('#lg').textContent=legOf(v)||'Sem legenda.';const e=LEG[v.id];$('#lgq').textContent=e&&e.nome?'· alterada por '+e.nome:'';
+ $('#lgbox').style.display='none';$('#lg').style.display='';$('#cp').style.display='';$('#ed').style.display='';}
+function open(i){editando=false;cur=V[i];const v=cur;
  $('#ph').innerHTML=`<video id="vd2" src="${esc(v.arquivo)}" controls playsinline preload="metadata" poster="${esc(v.capa)}"></video>`;
  vid=$('#vd2');vid.addEventListener('timeupdate',tick);vid.addEventListener('loadedmetadata',marks);
  head();comments();marks();tick();$('#pane').classList.add('open');cal();}
@@ -58,14 +61,19 @@ async function setSt(s){const v=cur;const prev=STA[key(v)];STA[key(v)]={status:s
 document.addEventListener('click',e=>{const r=e.target.closest('.rl');if(r)open(+r.dataset.i);
  const tb=e.target.closest('[data-m]');if(tb){mes=tb.dataset.m;render();}
  const j=e.target.closest('[data-t]');if(j&&vid){vid.currentTime=+j.dataset.t;vid.pause();}});
-$('#close').onclick=()=>{$('#pane').classList.remove('open');vid&&vid.pause();cur=null;cal();};
+$('#ed').onclick=()=>{editando=true;$('#lgt').value=legOf(cur);$('#lg').style.display='none';$('#cp').style.display='none';$('#ed').style.display='none';$('#lgbox').style.display='';$('#lgt').focus();};
+$('#lgc').onclick=()=>{editando=false;mostraLeg();};
+$('#lgs').onclick=async()=>{const v=cur,t=$('#lgt').value.trim();$('#lgs').disabled=true;
+ if(await enviar({tipo:'legenda',video:v.id,versao:v.versao,texto:t,nome:nome()})){LEG[v.id]={texto:t,nome:nome()};editando=false;mostraLeg();note('Legenda salva.');setTimeout(()=>note(''),2000);}
+ $('#lgs').disabled=false;};
+$('#close').onclick=()=>{editando=false;$('#pane').classList.remove('open');vid&&vid.pause();cur=null;cal();};
 $('#send').onclick=async()=>{const x=$('#tx').value.trim();if(!x)return $('#tx').focus();const v=cur,t=vid?vid.currentTime:0;
  const c={video:v.id,versao:v.versao,t,nome:nome(),texto:x};$('#send').disabled=true;
  if(await enviar(Object.assign({tipo:'comentario'},c))){await sync();$('#tx').value='';comments();marks();if(stOf(v)==='aguardando')await setSt('ajuste');}
  $('#send').disabled=false;};
 $('#ap').onclick=()=>setSt('aprovado');$('#aj').onclick=()=>{setSt('ajuste');$('#tx').focus();};
 $('#nx').onclick=()=>{const i=V.indexOf(cur);const nx=V.slice(i+1).find(v=>stOf(v)!=='aprovado')||V.find(v=>stOf(v)!=='aprovado');if(nx){mes=nx.data.slice(0,7);open(V.indexOf(nx));}};
-$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(cur.legenda||'');$('#cp').textContent='Legenda copiada!';setTimeout(()=>$('#cp').textContent='Copiar legenda',1600);}catch(e){note('Não deu para copiar automaticamente: selecione o texto da legenda.');}};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(legOf(cur));$('#cp').textContent='Legenda copiada!';setTimeout(()=>$('#cp').textContent='Copiar legenda',1600);}catch(e){note('Não deu para copiar automaticamente: selecione o texto da legenda.');}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#close').click();});
 setInterval(async()=>{if(document.hidden)return;await sync();render();if(cur){comments();marks();}},30000);
 carregar();

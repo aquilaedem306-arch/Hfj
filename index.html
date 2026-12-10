@@ -96,10 +96,12 @@ button{font:inherit;cursor:pointer}
 <textarea id="tx" placeholder="O que mudar neste momento do vídeo?"></textarea>
 <div class="row" style="margin-top:0"><button class="b y" id="send">Comentar em <span id="at">0:00</span></button></div></div>
 <div class="row"><button class="b ok" id="ap">Aprovar vídeo</button><button class="b aj" id="aj">Pedir ajuste</button><button class="b g" id="nx">Próximo →</button></div>
-<div class="leg2"><b>Legenda do post</b><span id="lg"></span></div>
-<div class="row"><button class="b g" id="cp">Copiar legenda</button><a class="b g lk" id="dl" href="#" download style="text-decoration:none;display:inline-flex;align-items:center">Baixar vídeo</a></div>
+<div class="leg2"><b>Legenda do post <small id="lgq" style="font-weight:400"></small></b><span id="lg"></span>
+<div id="lgbox" style="display:none"><textarea id="lgt" rows="6" maxlength="2200" style="width:100%;font:inherit;border-radius:10px;padding:10px;border:1px solid var(--mute);background:transparent;color:inherit;resize:vertical"></textarea>
+<div class="row" style="margin-top:8px"><button class="b y" id="lgs">Salvar legenda</button><button class="b g" id="lgc">Cancelar</button></div></div></div>
+<div class="row"><button class="b g" id="cp">Copiar legenda</button><button class="b g" id="ed">Editar legenda</button><a class="b g lk" id="dl" href="#" download style="text-decoration:none;display:inline-flex;align-items:center">Baixar vídeo</a></div>
 </div></div></div>
 
 <script src="config.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body></html>

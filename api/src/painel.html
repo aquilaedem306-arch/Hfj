@@ -199,6 +199,7 @@ const posOf=(c,v)=>(c.postagens||{})[v.id+'@'+v.versao];
 const hora=q=>new Date(q).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 
 const stOf=(c,v)=>(c.status[v.id+'@'+v.versao]||{}).status||'aguardando';
+const lgOf=(c,v)=>(c.legendas&&c.legendas[v.id]&&c.legendas[v.id].texto!=null)?c.legendas[v.id].texto:(v.legenda||'');
 const comOf=(c,v)=>c.comentarios.filter(x=>x.video===v.id&&Number(x.versao)===v.versao);
 const url=(c,p)=>/^(https?:|data:)/.test(p)?p:c.site.replace(/\/+$/,'')+'/'+p.replace(/^\/+/,'');
 
@@ -273,12 +274,19 @@ function abrir(ci,vi,manter){const c=C[ci],v=c&&c.videos[vi];if(!v)return;cur={c
   $('#box').innerHTML=`<div><div class="ph">${v.arquivo?`<video id="vv" src="${esc(url(c,v.arquivo))}" controls playsinline preload="metadata" poster="${esc(v.capa?url(c,v.capa):'')}"></video>`:'Vídeo de exemplo'}</div></div>
    <div><button class="x cl" id="fx" aria-label="Fechar">✕</button><h2 class="vt">${esc(v.titulo)}</h2>
    <div class="meta" style="--c:${c.cor}"><span class="dot"></span>${esc(c.nome)} · postagem ${esc(nice(v.data))}${v.versao>1?' · versão '+v.versao:''} <span class="pill" style="--c:${ST[s][1]}">${ST[s][0]}</span></div>
-   <div class="row">${v.arquivo?`<a class="bt y cl" href="${esc(url(c,v.arquivo))}" download="${esc(v.id)}.mp4">Baixar vídeo</a>`:''}<button class="bt g cl" id="cpl">Copiar legenda</button></div>
-   <div class="lgd">${esc(v.legenda||'Sem legenda.')}</div>
+   <div class="row">${v.arquivo?`<a class="bt y cl" href="${esc(url(c,v.arquivo))}" download="${esc(v.id)}.mp4">Baixar vídeo</a>`:''}<button class="bt g cl" id="cpl">Copiar legenda</button><button class="bt g cl" id="edl">Editar legenda</button></div>
+   <div class="lgd" id="lgd">${esc(lgOf(c,v)||'Sem legenda.')}${c.legendas&&c.legendas[v.id]&&c.legendas[v.id].nome?`<small style="display:block;opacity:.6;margin-top:6px">Alterada por ${esc(c.legendas[v.id].nome)}</small>`:''}</div>
+   <div id="lge" style="display:none"><textarea id="lgt" rows="6" maxlength="2200" style="width:100%;font:inherit;font-size:13px;border-radius:10px;padding:10px;border:1px solid #ccc;resize:vertical"></textarea><div class="row"><button class="bt y cl" id="lgs">Salvar legenda</button><button class="bt g cl" id="lgc">Cancelar</button></div></div>
    ${postBox(c,v,s)}
    <h4>Comentários do cliente</h4><ul class="cm">${cm.map(m=>linha(ci,vi,m)).join('')||'<li><span class="tx" style="color:var(--mute)">Nenhum comentário.</span></li>'}</ul></div>`;
   vid=$('#vv');if(vid&&t0)vid.currentTime=t0;$('#pane').classList.add('open');
-  $('#fx').onclick=fechar;$('#cpl').onclick=e=>copiar(v.legenda||'',e.target,'Legenda copiada!');
+  $('#fx').onclick=fechar;$('#cpl').onclick=e=>copiar(lgOf(c,v),e.target,'Legenda copiada!');
+  $('#edl').onclick=()=>{$('#lgt').value=lgOf(c,v);$('#lgd').style.display='none';$('#lge').style.display='';$('#lgt').focus();};
+  $('#lgc').onclick=()=>{$('#lge').style.display='none';$('#lgd').style.display='';};
+  $('#lgs').onclick=async()=>{const t=$('#lgt').value.trim();$('#lgs').disabled=true;
+    try{if(!DEMO){const r=await fetch(API+'/api/c/'+encodeURIComponent(c.id),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'legenda',video:v.id,versao:v.versao,texto:t,nome:'Aquila'})});const d=await r.json();if(!d.ok)throw new Error(d.erro||'erro');}
+      c.legendas=c.legendas||{};c.legendas[v.id]={texto:t,nome:'Aquila'};abrir(cur.ci,cur.vi,true);$('#note').textContent='Legenda salva.';setTimeout(()=>$('#note').textContent='',2000);}
+    catch(e){$('#note').textContent='Não deu para salvar a legenda: '+e.message;$('#lgs').disabled=false;}};
   const ag=$('#ag');if(ag)ag.onclick=()=>agendar(c,v);const cn=$('#cn');if(cn)cn.onclick=()=>cancelar(+cn.dataset.id);}
 function postBox(c,v,s){const po=posOf(c,v);
   let h='<h4>Postagem no Instagram</h4><div class="pb">';
@@ -296,7 +304,7 @@ function postBox(c,v,s){const po=posOf(c,v);
 async function agendar(c,v){const d=$('#agd').value,t=$('#agh').value;if(!d||!t){$('#agh').focus();$('#agh').reportValidity&&$('#agh').reportValidity();return;}
   const quando=new Date(d+'T'+t);if(isNaN(quando)){return}
   if(quando<new Date()&&!confirm('Esse horário já passou. Postar assim que possível?'))return;
-  const corpoAg={cliente:c.id,video:v.id,versao:v.versao,quando:quando.toISOString(),legenda:v.legenda||'',video_url:new URL(url(c,v.arquivo),location.href).href};
+  const corpoAg={cliente:c.id,video:v.id,versao:v.versao,quando:quando.toISOString(),legenda:lgOf(c,v),video_url:new URL(url(c,v.arquivo),location.href).href};
   if(DEMO){c.postagens=c.postagens||{};c.postagens[v.id+'@'+v.versao]={id:Date.now(),estado:'agendado',quando:corpoAg.quando};cal();abrir(cur.ci,cur.vi,true);return;}
   try{await api('/api/admin/agendar',{method:'POST',body:JSON.stringify(corpoAg)});await carregar();}catch(e){$('#note').textContent='Não agendou: '+e.message;}}
 async function cancelar(id){if(DEMO){for(const c of C)for(const k in (c.postagens||{}))if(c.postagens[k].id===id)delete c.postagens[k];cal();abrir(cur.ci,cur.vi,true);return;}
