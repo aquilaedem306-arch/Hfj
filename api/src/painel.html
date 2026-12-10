@@ -244,7 +244,7 @@ async function carregar(){
 const doCli=()=>{const i=item();return C.map((c,ci)=>({c,ci})).filter(x=>x.c.id===i.cli)};
 const todos=()=>doCli().flatMap(({c,ci})=>c.videos.map((v,vi)=>({c,ci,v,vi})));
 
-const linha=(ci,vi,m)=>`<li class="${m.resolvido?'done':''}"><button class="tm cl" data-o="${ci}:${vi}" data-t="${Number(m.t)}">${fmt(m.t)}</button>
+const linha=(ci,vi,m)=>`<li class="${m.resolvido?'done':''}"><button class="tm cl" data-o="${ci}:${vi}" data-t="${Number(m.t)}">${C[ci]&&C[ci].videos[vi]&&C[ci].videos[vi].tipo==='carrossel'?'slide '+Math.max(1,Math.round(m.t)):fmt(m.t)}</button>
   <span class="tx">${esc(m.texto)}<small>${esc(m.nome)} · ${esc(quando(m.quando))}</small></span>
   <button class="ok cl" data-r="${ci}:${m.id}">${m.resolvido?'✓ Resolvido':'Marcar resolvido'}</button></li>`;
 
@@ -271,13 +271,13 @@ async function conectarIg(){if(DEMO){$('#note').textContent='Na prévia não con
 
 function abrir(ci,vi,manter){const c=C[ci],v=c&&c.videos[vi];if(!v)return;cur={ci,vi};const s=stOf(c,v);const cm=comOf(c,v).slice().sort((a,b)=>a.t-b.t);
   const t0=manter&&vid?vid.currentTime:0;
-  $('#box').innerHTML=`<div><div class="ph">${v.arquivo?`<video id="vv" src="${esc(url(c,v.arquivo))}" controls playsinline preload="metadata" poster="${esc(v.capa?url(c,v.capa):'')}"></video>`:'Vídeo de exemplo'}</div></div>
+  $('#box').innerHTML=`<div><div class="ph" ${v.tipo==='carrossel'?'style="aspect-ratio:auto;background:none;display:block;color:inherit"':''}>${v.tipo==='carrossel'?`<div style="display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory">${v.imagens.map(i=>`<img src="${esc(url(c,i))}" alt="" style="width:100%;flex:none;aspect-ratio:4/5;object-fit:cover;border-radius:12px;scroll-snap-align:start">`).join('')}</div><p class="note" style="text-align:center">Carrossel · ${v.imagens.length} imagens (arraste para o lado)</p>`:v.arquivo?`<video id="vv" src="${esc(url(c,v.arquivo))}" controls playsinline preload="metadata" poster="${esc(v.capa?url(c,v.capa):'')}"></video>`:'Vídeo de exemplo'}</div></div>
    <div><button class="x cl" id="fx" aria-label="Fechar">✕</button><h2 class="vt">${esc(v.titulo)}</h2>
    <div class="meta" style="--c:${c.cor}"><span class="dot"></span>${esc(c.nome)} · postagem ${esc(nice(v.data))}${v.versao>1?' · versão '+v.versao:''} <span class="pill" style="--c:${ST[s][1]}">${ST[s][0]}</span></div>
-   <div class="row">${v.arquivo?`<a class="bt y cl" href="${esc(url(c,v.arquivo))}" download="${esc(v.id)}.mp4">Baixar vídeo</a>`:''}<button class="bt g cl" id="cpl">Copiar legenda</button><button class="bt g cl" id="edl">Editar legenda</button></div>
+   <div class="row">${v.arquivo?`<a class="bt y cl" href="${esc(url(c,v.arquivo))}" download="${esc(v.id)}${v.tipo==='carrossel'?'.zip':'.mp4'}">${v.tipo==='carrossel'?'Baixar imagens':'Baixar vídeo'}</a>`:''}<button class="bt g cl" id="cpl">Copiar legenda</button><button class="bt g cl" id="edl">Editar legenda</button></div>
    <div class="lgd" id="lgd">${esc(lgOf(c,v)||'Sem legenda.')}${c.legendas&&c.legendas[v.id]&&c.legendas[v.id].nome?`<small style="display:block;opacity:.6;margin-top:6px">Alterada por ${esc(c.legendas[v.id].nome)}</small>`:''}</div>
    <div id="lge" style="display:none"><textarea id="lgt" rows="6" maxlength="2200" style="width:100%;font:inherit;font-size:13px;border-radius:10px;padding:10px;border:1px solid #ccc;resize:vertical"></textarea><div class="row"><button class="bt y cl" id="lgs">Salvar legenda</button><button class="bt g cl" id="lgc">Cancelar</button></div></div>
-   ${postBox(c,v,s)}
+   ${v.tipo==='carrossel'?'<h4>Postagem no Instagram</h4><div class="pb"><p class="note">Carrossel: baixe as imagens e poste pelo Instagram ou pelo Meta Business Suite. O agendamento automático por aqui é só para vídeos.</p></div>':postBox(c,v,s)}
    <h4>Comentários do cliente</h4><ul class="cm">${cm.map(m=>linha(ci,vi,m)).join('')||'<li><span class="tx" style="color:var(--mute)">Nenhum comentário.</span></li>'}</ul></div>`;
   vid=$('#vv');if(vid&&t0)vid.currentTime=t0;$('#pane').classList.add('open');
   $('#fx').onclick=fechar;$('#cpl').onclick=e=>copiar(lgOf(c,v),e.target,'Legenda copiada!');

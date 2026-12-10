@@ -46,6 +46,12 @@ button{font:inherit;cursor:pointer}
 .rl{display:block;width:100%;margin-top:4px;border:0;padding:0;background:none;border-radius:8px;overflow:hidden;position:relative;aspect-ratio:9/16;transition:transform .15s,box-shadow .15s}
 .rl:hover,.rl:focus-visible{transform:scale(1.04);box-shadow:0 8px 20px rgba(12,26,54,.25)}
 .rl img{width:100%;height:100%;object-fit:cover;display:block}
+.rl.car{aspect-ratio:4/5}
+.rl .ct{position:absolute;top:4px;left:4px;background:#14233b;color:#f5b800;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px}
+.cv{position:relative}.phone .cv img{width:100%;aspect-ratio:4/5;border-radius:20px;display:block;background:#111;object-fit:cover}
+.ca{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#14233b;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.ca.l{left:8px}.ca.r{right:8px}.ca:disabled{opacity:.25;cursor:default}
+.cc{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 10px;border-radius:10px}
 .st{position:absolute;left:4px;right:4px;bottom:4px;border-radius:6px;font-size:10px;font-weight:800;color:#fff;padding:2px 4px;text-align:center}
 .sel{outline:3px solid var(--y);outline-offset:2px}
 @media(max-width:600px){.d{min-height:60px;padding:3px}.st{font-size:0;height:8px;padding:0}.d .n{font-size:11px}}
@@ -103,5 +109,5 @@ button{font:inherit;cursor:pointer}
 </div></div></div>
 
 <script src="config.js?v=2"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body></html>

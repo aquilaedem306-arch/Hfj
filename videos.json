@@ -66,6 +66,25 @@
    "legenda": "Chuva + extensão comum no jardim não combinam. Use material próprio para área externa. #pisca #natal"
   },
   {
+   "id": "car-fios",
+   "tipo": "carrossel",
+   "data": "2026-12-15",
+   "titulo": "Carrossel: cor dos fios",
+   "versao": 1,
+   "arquivo": "carrosseis/car-fios.zip",
+   "capa": "carrosseis/car-fios/1.jpg",
+   "imagens": [
+    "carrosseis/car-fios/1.jpg",
+    "carrosseis/car-fios/2.jpg",
+    "carrosseis/car-fios/3.jpg",
+    "carrosseis/car-fios/4.jpg",
+    "carrosseis/car-fios/5.jpg",
+    "carrosseis/car-fios/6.jpg",
+    "carrosseis/car-fios/7.jpg"
+   ],
+   "legenda": "Azul, verde, vermelho... cada cor de fio tem uma função, e a norma diz qual é. Você sabia? Salve para consultar na próxima reforma. #eletricista #instalacaoeletrica #dicasdecasa"
+  },
+  {
    "id": "05-recesso-fabrica",
    "data": "2026-12-16",
    "titulo": "Enquanto a fábrica descansa",
@@ -82,6 +101,24 @@
    "arquivo": "videos/x-d17-v1.mp4",
    "capa": "capas/x-d17.jpg",
    "legenda": "Qual dessas você já falou? 😅 #eletricista #natal"
+  },
+  {
+   "id": "car-sinais",
+   "tipo": "carrossel",
+   "data": "2026-12-17",
+   "titulo": "Carrossel: 6 sinais para chamar um eletricista",
+   "versao": 1,
+   "arquivo": "carrosseis/car-sinais.zip",
+   "capa": "carrosseis/car-sinais/1.jpg",
+   "imagens": [
+    "carrosseis/car-sinais/1.jpg",
+    "carrosseis/car-sinais/2.jpg",
+    "carrosseis/car-sinais/3.jpg",
+    "carrosseis/car-sinais/4.jpg",
+    "carrosseis/car-sinais/5.jpg",
+    "carrosseis/car-sinais/6.jpg"
+   ],
+   "legenda": "Quantos desses sinais você já viu em casa? Conta aqui nos comentários. Se reconheceu algum, chame a HFJ para uma revisão. #eletricista #segurancaeletrica"
   },
   {
    "id": "06-dr",
@@ -127,6 +164,24 @@
    "arquivo": "videos/x-d22-v1.mp4",
    "capa": "capas/x-d22.jpg",
    "legenda": "Reconheceu algum na sua casa ou empresa? Sinal pequeno hoje é problema grande amanhã. #manutencao"
+  },
+  {
+   "id": "car-passarinho",
+   "tipo": "carrossel",
+   "data": "2026-12-22",
+   "titulo": "Carrossel: por que o passarinho não leva choque",
+   "versao": 1,
+   "arquivo": "carrosseis/car-passarinho.zip",
+   "capa": "carrosseis/car-passarinho/1.jpg",
+   "imagens": [
+    "carrosseis/car-passarinho/1.jpg",
+    "carrosseis/car-passarinho/2.jpg",
+    "carrosseis/car-passarinho/3.jpg",
+    "carrosseis/car-passarinho/4.jpg",
+    "carrosseis/car-passarinho/5.jpg",
+    "carrosseis/car-passarinho/6.jpg"
+   ],
+   "legenda": "Você já tinha se perguntado isso? Mande para quem sempre quis saber. E nas férias: pipa sempre longe da rede elétrica! #curiosidades #eletricidade"
   },
   {
    "id": "08-recesso-empresa",
@@ -190,6 +245,25 @@
    "arquivo": "videos/x-d29-v1.mp4",
    "capa": "capas/x-d29.jpg",
    "legenda": "É assim que tem que ser: segurança do começo ao fim. #eletricista"
+  },
+  {
+   "id": "car-tomadas",
+   "tipo": "carrossel",
+   "data": "2026-12-29",
+   "titulo": "Carrossel: tomada de 10A ou 20A",
+   "versao": 1,
+   "arquivo": "carrosseis/car-tomadas.zip",
+   "capa": "carrosseis/car-tomadas/1.jpg",
+   "imagens": [
+    "carrosseis/car-tomadas/1.jpg",
+    "carrosseis/car-tomadas/2.jpg",
+    "carrosseis/car-tomadas/3.jpg",
+    "carrosseis/car-tomadas/4.jpg",
+    "carrosseis/car-tomadas/5.jpg",
+    "carrosseis/car-tomadas/6.jpg",
+    "carrosseis/car-tomadas/7.jpg"
+   ],
+   "legenda": "Já tentou ligar um aparelho e o plugue não entrou? Agora você sabe o motivo. Salve para lembrar na próxima compra. #tomada #eletricista"
   },
   {
    "id": "x-d30",
